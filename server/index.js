@@ -7,7 +7,7 @@ app.use(express.json({limit:'8kb'}));
 app.use('/api',(_req,res,next)=>{res.set('Cache-Control','no-store');next();});
 const key=process.env.KITE_API_KEY, secret=process.env.KITE_API_SECRET;
 let token=null, pending=null, settings={...defaults}, cache=null;
-const demo=[{tradingsymbol:'DEMO-A',exchange:'DEMO',quantity:2000,last_price:1250,close_price:1225},{tradingsymbol:'DEMO-B',exchange:'DEMO',quantity:2500,last_price:1000,close_price:980}];
+const demo=[{tradingsymbol:'DEMO-A',exchange:'DEMO',quantity:2000,average_price:1000,last_price:1250,close_price:1225},{tradingsymbol:'DEMO-B',exchange:'DEMO',quantity:2500,average_price:1080,last_price:1000,close_price:980}];
 async function kite(path,options={}) {
   const response=await fetch(`https://api.kite.trade${path}`,{...options,headers:{'X-Kite-Version':'3',...(options.headers||{})},signal:AbortSignal.timeout(15000)});
   const body=await response.json();

@@ -48,3 +48,9 @@ Kite mode retrieves `/portfolio/holdings` and values reported `quantity + t1_qua
 Official docs: https://kite.trade/docs/connect/v3/user/ and https://kite.trade/docs/connect/v3/portfolio/.
 
 Validation: seven calculation/aggregation unit tests pass; server syntax checked. Dependency installation, browser rendering and real Kite login were not tested in the creation environment.
+
+## Portfolio analytics
+
+Invested value is reported quantity (same ordinary-holdings scope as above) multiplied by Kite's average_price; current value uses last_price. Unrealised P&L is current minus invested, and return percentage is P&L divided by invested value, not CAGR or XIRR. Fees, realised gains, dividends and MTF liabilities are excluded. Zero/missing average price is treated as unknown; if any active holding has unknown cost, aggregate cost and return are unavailable instead of understated. The API retains portfolioValue and adds currentValue, investedValue, pnl, returnPct, sectorAllocation and per-holding fields. Sector classifications are a small illustrative static map, not official/live NSE metadata; unknown stocks are Unclassified. In Kite mode edit a sector in the holdings table and leave the input (or press Enter); the correction stays in browser localStorage, and the dashboard recalculates allocation by current value. Clear the input to restore the server default. Corrections do not change API sector fields or sync across devices. No third-party quote service receives your holdings.
+
+Three additional calculation tests cover weighted returns, missing costs and empty holdings. Run npm test after pulling the update.
