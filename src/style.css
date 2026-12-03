@@ -3,3 +3,5 @@
 .portfolio-metrics{margin-top:18px}.metrics:not(.portfolio-metrics){grid-template-columns:repeat(3,1fr)}.holdings{margin-top:15px}.sector-cell{text-align:left}.sector-cell input{width:160px;padding:6px 8px;font-size:12px}.sector-row{margin-top:12px}.sector-row .progress-label{margin:5px 0;flex-wrap:wrap}.sector-panel{min-width:0}.holdings th,.holdings td{padding-left:10px;padding-right:10px}.holdings .table-wrap{max-width:100%}.holdings small{margin-top:16px}@media(max-width:740px){.metrics:not(.portfolio-metrics){grid-template-columns:repeat(2,1fr)}}
 
 .broker-panel{margin-bottom:16px}.broker-panel a{color:var(--mint)}.broker-imports{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.broker-imports label{font-size:13px;color:var(--muted);display:grid;gap:8px}.broker-imports input{font-size:12px}@media(max-width:740px){.broker-imports{grid-template-columns:1fr}}
+
+.connected-button,.connected-button:disabled{color:var(--mint);border-color:#39775d;background:#18342a;opacity:1;cursor:default}.price-warning{color:#f1cc80;border-color:#69583a;background:#211f18}.price-warning p{color:#d9c5a2}.broker-imports label{align-content:start}
